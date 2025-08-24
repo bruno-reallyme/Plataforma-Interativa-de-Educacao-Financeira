@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Plataforma de Educação Financeira e Investimentos</title>
+    <meta name="description" content="Página única interativa sobre finanças pessoais, educação financeira e investimentos, com recursos de acessibilidade, gamificação e ferramentas práticas." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Open+Dyslexic:wght@400;700&display=swap" rel="stylesheet" />
+
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <style>
+        :root {
+            --bg: #f0f4f7;
+            --text: #1d2123;
+            --muted: #6c757d;
+            --md-primary: #1e88e5;
+            --md-accent: #2e7d32;
+            --md-warn: #e53935;
+            --c-principal: #2e7d32; /* Verde principal para finanças */
+            --c-secundaria: #1d2123; /* Preto para contraste */
+            --c-neutra: #f0f4f7;
+            --c-accent: #ffb300; /* Amarelo para destaque */
+            --fonte-principal: 'Roboto', sans-serif;
+            --fonte-dislexia: 'Open Dyslexic', sans-serif;
+            --tamanho-base: 16px;
+        }
+
+        body {
+            font-family: var(--fonte-principal);
+            font-size: var(--tamanho-base);
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        /* Acessibilidade - Alto Contraste */
+        body.alto-contraste {
+            background-color: #000;
+            color: #fff;
+        }
+
+        body.alto-contraste .container,
+        body.alto-contraste .tab-content {
+            background-color: #111;
+            color: #fff;
+        }
+
+        body.alto-contraste .tab-button {
+            border: 2px solid #fff;
+            color: #fff;
+        }
+
+        body.alto-contraste .tab-button:hover,
+        body.alto-contraste .tab-button.active {
+            background-color: #fff;
+            color: #000;
+        }
+
+        body.alto-contraste h1,
+        body.alto-contraste h2,
+        body.alto-contraste h3 {
+            color: #ff0;
+            border-bottom-color: #ff0;
+        }
+
+        body.alto-contraste table,
+        body.alto-contraste th,
+        body.alto-contraste td {
+            border-color: #555;
+        }
+
+        body.alto-contraste th {
+            background-color: #333;
+        }
+
+        body.alto-contraste tr:nth-child(even) {
+            background-color: #222;
+        }
+
+        body.alto-contraste .download-btn {
+            background-color: #00aaff;
+        }
+
+        body.alto-contraste .download-btn:hover {
+            background-color: #0088cc;
+        }
+
+        /* Acessibilidade - Fonte Dislexia */
+        body.fonte-dislexia {
+            font-family: var(--fonte-dislexia);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cores e estilos de abas */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .tab-button {
+            background-color: var(--bg);
+            border: 2px solid var(--c-principal);
+            color: var(--c-principal);
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        .tab-button:hover, .tab-button.active {
+            background-color: var(--c-principal);
+            color: var(--c-neutra);
+        }
+
+        .tab-content {
+            display: none;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h1, h2, h3 {
+            color: var(--c-principal);
+            border-bottom: 2px solid var(--c-accent);
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: #ffffff;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--c-principal);
+            color: #fff;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f7f7f7;
+        }
+
+        .quiz-container {
+            border: 2px solid var(--c-accent);
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .quiz-question {
+            margin-bottom: 15px;
+        }
+
+        .quiz-option {
+            margin-right: 15px;
+        }
+
+        .download-btn {
+            background-color: var(--md-accent);
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .download-btn:disabled {
+            background-color: var(--muted);
+            cursor: not-allowed;
+        }
+
+        .download-btn:hover {
+            background-color: #266b2a;
+        }
+        .download-btn-small {
+            padding: 8px 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Acessibilidade Geral */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: #fff;
+            padding: 8px;
+            z-index: 100;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        .acessibilidade-tools {
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .acessibilidade-tools button {
+            padding: 5px 10px;
+            margin: 0 5px;
+            border: 1px solid var(--c-principal);
+            background-color: transparent;
+            color: var(--c-principal);
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .acessibilidade-tools button:hover {
+            background-color: var(--c-principal);
+            color: var(--c-neutra);
+        }
+
+        [role="region"][aria-label], [role="complementary"][aria-label] {
+            border: 1px solid var(--muted);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .feedback-message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .feedback-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .feedback-error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .budget-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .budget-row label {
+            min-width: 150px;
+        }
+        .budget-row select, .budget-row input {
+            margin-left: 10px;
+            padding: 5px;
+        }
+        .summary-box {
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .summary-box.green {
+            background-color: #e6f3e6;
+            border: 1px solid #2e7d32;
+        }
+        .summary-box.yellow {
+            background-color: #fff8e1;
+            border: 1px solid #ffb300;
+        }
+        .summary-box.red {
+            background-color: #fde6e6;
+            border: 1px solid #e53935;
+        }
+
+        .planning-step { display: none; }
+        .planning-step.active { display: block; }
+        .step-navigation { margin-top: 20px; }
+        .investment-section { display: none; }
+
+    </style>
+</head>
+
+<body>
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-layer"></div>
+        </div>
+    </div>
+
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <header role="banner" aria-label="Navegação Principal da Plataforma">
+        <div class="container">
+            <h1 style="color: var(--c-principal); text-align: center; font-weight: 700;">Plataforma Interativa de Educação Financeira</h1>
+            <div class="acessibilidade-tools">
+                <button onclick="aumentarFonte()" aria-label="Aumentar Fonte">A+</button>
+                <button onclick="diminuirFonte()" aria-label="Diminuir Fonte">A-</button>
+                <button onclick="alternarContraste()" aria-label="Alternar Contraste">Alto Contraste</button>
+                <button onclick="alternarFonteDislexia()" aria-label="Alternar Fonte para Dislexia">Fonte Dislexia</button>
+            </div>
+            <div class="tabs" role="tablist">
+                <button id="inicio-tab" class="tab-button active" onclick="openTab(event, 'inicio')" role="tab" aria-controls="inicio" aria-selected="true">Início</button>
+                <button id="educacao-tab" class="tab-button" onclick="openTab(event, 'educacao')" role="tab" aria-controls="educacao" aria-selected="false">Educação Financeira</button>
+                <button id="planejamento-tab" class="tab-button" onclick="openTab(event, 'planejamento')" role="tab" aria-controls="planejamento" aria-selected="false">Planejamento Financeiro</button>
+                <button id="investimentos-tab" class="tab-button" onclick="openTab(event, 'investimentos')" role="tab" aria-controls="investimentos" aria-selected="false">Investimentos</button>
+                <button id="midia-tab" class="tab-button" onclick="openTab(event, 'midia')" role="tab" aria-controls="midia" aria-selected="false">Dicas de Mídia</button>
+                <button id="certificado-tab" class="tab-button" onclick="openTab(event, 'certificado')" role="tab" aria-controls="certificado" aria-selected="false">Certificado</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="container" role="main">
+        <div id="inicio" class="tab-content active" role="tabpanel" aria-labelledby="inicio-tab">
+            <h2>Visão Geral da Plataforma</h2>
+            <p>Seja bem-vindo(a) à nossa plataforma interativa, o seu ponto de partida para uma vida financeira mais saudável e próspera. Aqui, você terá acesso a conceitos fundamentais, ferramentas práticas e orientações para tomar decisões financeiras mais conscientes.</p>
+
+            <h3>O Dinheiro e a Moeda ao Longo do Tempo</h3>
+            <p>Compreender a história do dinheiro nos ajuda a valorizar o presente e planejar o futuro. O dinheiro evoluiu de meros objetos de troca para sistemas complexos e digitais.</p>
+            <table aria-describedby="historia-dinheiro">
+                <caption>Tabela com a evolução histórica do dinheiro e da moeda</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Período</th>
+                        <th scope="col">Tipo de Dinheiro/Moeda</th>
+                        <th scope="col">Características</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Pré-história - 1200 a.C.</strong></td>
+                        <td>Troca (Escambo)</td>
+                        <td>Troca direta de bens e serviços. Não havia um meio de troca comum.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1200 a.C. - 600 a.C.</strong></td>
+                        <td>Moeda-mercadoria</td>
+                        <td>Itens de valor intrínseco como sal, gado (pecus), conchas e especiarias eram usados como dinheiro. A palavra "pecúnia" deriva do latim "pecus".</td>
+                    </tr>
+                    <tr>
+                        <td><strong>600 a.C. - 1000 d.C.</strong></td>
+                        <td>Moeda de metal (cunhada)</td>
+                        <td>Surgimento das primeiras moedas de metal na Lídia, com peso e valor fixos. O uso de moedas facilitou o comércio e a contagem de valor.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1000 d.C. - 1800 d.C.</strong></td>
+                        <td>Moeda de papel</td>
+                        <td>Introdução de notas de papel na China. Inicialmente, representavam um valor em ouro ou prata que podia ser resgatado.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1800 d.C. - 1970</strong></td>
+                        <td>Padrão-ouro</td>
+                        <td>Muitas moedas eram lastreadas em ouro, o que limitava a inflação e a emissão de moeda.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>1970 - Atual</strong></td>
+                        <td>Moeda Fiduciária e Digital</td>
+                        <td>Moedas não são mais lastreadas em bens físicos, mas na confiança no governo. O uso de cartões de débito, crédito e transações digitais se tornou a forma preferida de pagamento.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 id="glossario">Glossário Inicial</h3>
+            <p>Comece sua jornada com o pé direito, conhecendo os conceitos essenciais de finanças pessoais:</p>
+            <ul>
+                <li><strong>Ativo:</strong> Qualquer item que tenha valor e possa ser convertido em dinheiro, como um imóvel ou uma ação.</li>
+                <li><strong>Orçamento:</strong> Um plano que detalha sua renda e como você planeja gastar e economizar esse dinheiro.</li>
+                <li><strong>Dívida:</strong> A quantia de dinheiro que você deve a um credor, como um banco ou outra instituição financeira.</li>
+                <li><strong>Juros Compostos:</strong> Juros calculados sobre o valor principal e sobre todos os juros acumulados ao longo do tempo. É o "juros sobre juros".</li>
+                <li><strong>Liquidez:</strong> A facilidade com que você pode obter e usar seu dinheiro.</li>
+            </ul>
+            <p><strong>Objetivos da plataforma:</strong> Nossa missão é fornecer as ferramentas e o conhecimento para que você possa tomar decisões financeiras informadas, criar um planejamento sólido e alcançar a liberdade financeira.</p>
+            <div class="step-navigation">
+                <button onclick="openTab(null, 'educacao')" class="download-btn">Ir para a próxima aba →</button>
+            </div>
+        </div>
+
+        <div id="educacao" class="tab-content" role="tabpanel" aria-labelledby="educacao-tab">
+            <h2>Educação Financeira</h2>
+            <p>A educação financeira é a chave para o seu sucesso. Entenda por que ela é tão importante e coloque seus conhecimentos à prova.</p>
+
+            <h3>A Importância da Educação Financeira</h3>
+            <p>Estudos recentes demonstram que a educação financeira tem um impacto significativo na vida das pessoas:</p>
+            <ul>
+                <li>No Brasil, um estudo de 2013 com 20.000 estudantes do ensino médio mostrou que um programa de educação financeira aumentou o conhecimento dos alunos em um quarto de um desvio padrão e resultou em um aumento de 1,4% na poupança para compras. O programa também levou a uma maior participação em decisões financeiras dentro de casa.</li>
+                <li>Internacionalmente, resultados do PISA (Programme for International Student Assessment) da OCDE (Organização para a Cooperação e Desenvolvimento Econômico) mostram que a literacia financeira está diretamente ligada a comportamentos financeiros positivos. Alunos com melhor literacia financeira são 72% mais propensos a poupar dinheiro do que aqueles com baixo desempenho.</li>
+                <li>A educação financeira ajuda as pessoas a tomar decisões mais responsáveis, como comparar preços antes de comprar. Fatores como a origem socioeconômica e a exposição a discussões financeiras em casa influenciam o desempenho em literacia financeira. Isso reforça a necessidade de dar a todos as mesmas oportunidades de aprender sobre dinheiro.</li>
+            </ul>
+
+            <h3>Quiz de Educação Financeira</h3>
+            <div class="quiz-container">
+                <p>Responda às perguntas abaixo para testar seus conhecimentos e aprender mais!</p>
+                <div class="quiz-question" id="q1-quiz">
+                    <p><strong>1. Qual a regra mais recomendada para poupança mensal?</strong></p>
+                    <label class="quiz-option"><input type="radio" name="q1" value="a"> A. Todo o dinheiro que sobrar no fim do mês.</label><br>
+                    <label class="quiz-option"><input type="radio" name="q1" value="b"> B. Pelo menos 10% de cada salário.</label><br>
+                    <label class="quiz-option"><input type="radio" name="q1" value="c"> C. Apenas o suficiente para pagar as contas.</label><br>
+                    <label class="quiz-option"><input type="radio" name="q1" value="d"> D. O que for possível, sem comprometer a diversão.</label>
+                </div>
+                <div class="quiz-question" id="q2-quiz">
+                    <p><strong>2. Qual é o principal benefício dos juros compostos em seus investimentos?</strong></p>
+                    <label class="quiz-option"><input type="radio" name="q2" value="a"> A. Eles mantêm seu dinheiro seguro.</label><br>
+                    <label class="quiz-option"><input type="radio" name="q2" value="b"> B. Eles permitem que seu dinheiro cresça mais rapidamente ao longo do tempo, pois os juros também rendem juros.</label><br>
+                    <label class="quiz-option"><input type="radio" name="q2" value="c"> C. Eles garantem que você nunca perca dinheiro.</label>
+                </div>
+                <div class="quiz-question" id="q3-quiz">
+                    <p><strong>3. O que é um "orçamento"?</strong></p>
+                    <label class="quiz-option"><input type="radio" name="q3" value="a"> A. Uma lista de todas as suas dívidas.</label><br>
+                    <label class="quiz-option"><input type="radio" name="q3" value="b"> B. Uma poupança para emergências.</label><br>
+                    <label class="quiz-option"><input type="radio" name="q3" value="c"> C. Um plano para acompanhar sua renda e seus gastos.</label>
+                </div>
+                <button onclick="verificarRespostasQuiz()" class="download-btn" style="margin-top: 20px;">Verificar Respostas</button>
+                <div id="resultado-quiz" style="margin-top: 20px;"></div>
+            </div>
+
+            <h3 style="margin-top: 30px;">Mapeamento de Ciclo Financeiro</h3>
+            <p>Responda às perguntas abaixo para entender em que estágio financeiro você se encontra e receba orientações personalizadas.</p>
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <p>1. Você tem uma reserva de emergência?</p>
+                    <label class="quiz-option"><input type="radio" name="ciclo1" value="A"> A - Sim, cobrindo 6+ meses de despesas</label><br>
+                    <label class="quiz-option"><input type="radio" name="ciclo1" value="B"> B - Sim, mas menos de 6 meses</label><br>
+                    <label class="quiz-option"><input type="radio" name="ciclo1" value="C"> C - Não</label>
+                </div>
+                <div class="quiz-question">
+                    <p>2. Você tem dívidas (cheque especial, cartão de crédito)?</p>
+                    <label class="quiz-option"><input type="radio" name="ciclo2" value="A"> A - Não</label><br>
+                    <label class="quiz-option"><input type="radio" name="ciclo2" value="B"> B - Sim, mas gerenciáveis</label><br>
+                    <label class="quiz-option"><input type="radio" name="ciclo2" value="C"> C - Sim, e está difícil de pagar</label>
+                </div>
+                <div class="quiz-question">
+                    <p>3. Você investe seu dinheiro?</p>
+                    <label class="quiz-option"><input type="radio" name="ciclo3" value="A"> A - Sim, regularmente</label><br>
+                    <label class="quiz-option"><input type="radio" name="ciclo3" value="B"> B - Começando a investir</label><br>
+                    <label class="quiz-option"><input type="radio" name="ciclo3" value="C"> C - Não, apenas guardo na poupança</label>
+                </div>
+                <div class="quiz-question">
+                    <p>4. Você tem um orçamento mensal?</p>
+                    <label class="quiz-option"><input type="radio" name="ciclo4" value="A"> A - Sim, e sigo-o à risca</label><br>
+                    <label class="quiz-option"><input type="radio" name="ciclo4" value="B"> B - Tenho, mas nem sempre sigo</label><br>
+                    <label class="quiz-option"><input type="radio" name="ciclo4" value="C"> C - Não tenho</label>
+                </div>
+            </div>
+            <button onclick="analisarCicloFinanceiro()" class="download-btn">Ver Resultado e Orientações</button>
+            <div id="resultado-mapeamento" style="margin-top: 20px;"></div>
+            <div class="step-navigation">
+                <button onclick="openTab(null, 'planejamento')" class="download-btn">Ir para a próxima aba →</button>
+            </div>
+        </div>
+
+        <div id="planejamento" class="tab-content" role="tabpanel" aria-labelledby="planejamento-tab">
+            <h2>Planejamento e Orçamento</h2>
+            <p>Crie um plano financeiro sólido e visualize seu orçamento de forma clara e dinâmica.</p>
+
+            <h3>Seu Planejamento Financeiro Pessoal</h3>
+            <p>Inicie a sua experiência guiada para estruturar um plano financeiro completo.</p>
+            <label for="nome-planejamento">Nome Completo:</label>
+            <input type="text" id="nome-planejamento" placeholder="Digite seu nome" style="width:100%; margin-bottom: 10px;">
+            <button onclick="iniciarPlanejamento()" class="download-btn" id="iniciar-planejamento-btn">Iniciar Experiência Guiada</button>
+            <div id="planejamento-guiado" style="display:none;">
+                <div class="planning-step active" id="step1">
+                    <p><strong>Passo 1 de 5:</strong> Quais são seus 3 principais objetivos financeiros para o próximo ano? (Ex: pagar dívidas, viajar, comprar um carro)</p>
+                    <textarea id="objetivos-planejamento" rows="4" style="width:100%;"></textarea>
+                    <div class="step-navigation">
+                        <button onclick="nextStep(2)" class="download-btn">Próximo</button>
+                    </div>
+                </div>
+                <div class="planning-step" id="step2">
+                    <p><strong>Passo 2 de 5:</strong> Qual sua meta de economia mensal para alcançar esses objetivos? (Ex: R$ 500,00)</p>
+                    <input type="number" id="meta-economia" style="width:100%;">
+                    <div class="step-navigation">
+                        <button onclick="prevStep(1)" class="download-btn">Voltar</button>
+                        <button onclick="nextStep(3)" class="download-btn">Próximo</button>
+                    </div>
+                </div>
+                <div class="planning-step" id="step3">
+                    <p><strong>Passo 3 de 5:</strong> Qual o valor ideal para sua reserva de emergência? E qual seu plano para lidar com imprevistos?</p>
+                    <textarea id="reserva-planejamento" rows="4" style="width:100%;"></textarea>
+                    <div class="step-navigation">
+                        <button onclick="prevStep(2)" class="download-btn">Voltar</button>
+                        <button onclick="nextStep(4)" class="download-btn">Próximo</button>
+                    </div>
+                </div>
+                <div class="planning-step" id="step4">
+                    <p><strong>Passo 4 de 5:</strong> Você tem mais dívidas do que pode arcar com sua renda atual? Descreva-as.</p>
+                    <textarea id="dividas-planejamento" rows="4" style="width:100%;"></textarea>
+                    <div class="step-navigation">
+                        <button onclick="prevStep(3)" class="download-btn">Voltar</button>
+                        <button onclick="nextStep(5)" class="download-btn">Próximo</button>
+                    </div>
+                </div>
+                <div class="planning-step" id="step5">
+                    <p><strong>Passo 5 de 5:</strong> Você tem planos de longo prazo, como aposentadoria? Descreva o que você pensa a respeito.</p>
+                    <textarea id="longo-prazo-planejamento" rows="4" style="width:100%;"></textarea>
+                    <div class="step-navigation">
+                        <button onclick="prevStep(4)" class="download-btn">Voltar</button>
+                        <button onclick="gerarPlanejamento('excel')" class="download-btn download-btn-small">Baixar em Excel</button>
+                    </div>
+                </div>
+            </div>
+            <hr style="margin-top: 40px;"/>
+            <h3>Orçamento Doméstico e Pessoal</h3>
+            <p>Preencha os campos abaixo para ter uma visão clara do seu orçamento. Adicione itens e veja o resultado automaticamente.</p>
+            <div id="budget-creator">
+                <h4>Renda (Ganhos)</h4>
+                <div id="renda-items"></div>
+                <button onclick="addBudgetItem('renda')">Adicionar Renda</button>
+                <h4>Despesas Fixas</h4>
+                <div id="despesas-fixas-items"></div>
+                <button onclick="addBudgetItem('despesas-fixas')">Adicionar Despesa Fixa</button>
+                <h4>Despesas Variáveis</h4>
+                <div id="despesas-variaveis-items"></div>
+                <button onclick="addBudgetItem('despesas-variaveis')">Adicionar Despesa Variável</button>
+                <h4>Investimentos / Poupança</h4>
+                <div id="investimentos-items"></div>
+                <button onclick="addBudgetItem('investimentos')">Adicionar Investimento</button>
+            </div>
+            <div id="budget-summary-container" style="margin-top: 30px;">
+                <h3 style="margin-top: 0;">Resumo do Orçamento</h3>
+                <table id="budget-summary-table" aria-describedby="tabela-resumo-orcamento">
+                    <thead>
+                        <tr>
+                            <th scope="col">Categoria</th>
+                            <th scope="col">Valor</th>
+                            <th scope="col">Percentual</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Renda Total</td><td id="total-renda">R$ 0,00</td><td id="percent-renda">0%</td></tr>
+                        <tr><td>Despesas Fixas</td><td id="total-fixas">R$ 0,00</td><td id="percent-fixas">0%</td></tr>
+                        <tr><td>Despesas Variáveis</td><td id="total-variaveis">R$ 0,00</td><td id="percent-variaveis">0%</td></tr>
+                        <tr><td>Investimentos</td><td id="total-investimentos">R$ 0,00</td><td id="percent-investimentos">0%</td></tr>
+                        <tr><td><strong>Saldo Final</strong></td><td id="saldo-final"><strong>R$ 0,00</strong></td><td></td></tr>
+                    </tbody>
+                </table>
+                <div id="budget-feedback" class="summary-box" style="display: none;"></div>
+            </div>
+            <div style="margin-top: 20px;">
+                <label for="nome-orcamento">Nome:</label>
+                <input type="text" id="nome-orcamento" placeholder="Digite seu nome">
+                <label for="data-orcamento">Data:</label>
+                <input type="date" id="data-orcamento">
+                <button onclick="downloadExcel('budget')" class="download-btn">Baixar em Excel</button>
+            </div>
+        </div>
+
+        <div id="investimentos" class="tab-content" role="tabpanel" aria-labelledby="investimentos-tab">
+            <h2>Investimentos</h2>
+            <p>Defina seu perfil de investidor e descubra as melhores opções para você.</p>
+            <h3>Análise de Perfil de Investidor</h3>
+            <p>Responda às perguntas abaixo para definirmos seu perfil. Baseando-se no seu perfil diagnosticado com base em suas respostas no tópico anterior, exibiremos somente os investimentos para o perfil diagnostificado.</p>
+            <div class="quiz-container">
+                <p>1. Qual sua tolerância a risco ao investir?</p>
+                <label class="quiz-option"><input type="radio" name="perfil1" value="conservador"> A. Prefiro segurança total, mesmo com retornos baixos.</label><br>
+                <label class="quiz-option"><input type="radio" name="perfil1" value="moderado"> B. Aceito um pouco de risco para ter retornos maiores.</label><br>
+                <label class="quiz-option"><input type="radio" name="perfil1" value="agressivo"> C. Estou disposto(a) a correr altos riscos por um grande potencial de retorno.</label>
+            </div>
+            <div class="quiz-container">
+                <p>2. Qual o seu horizonte de tempo para investimentos?</p>
+                <label class="quiz-option"><input type="radio" name="perfil2" value="curto"> A. Curto prazo (menos de 2 anos).</label><br>
+                <label class="quiz-option"><input type="radio" name="perfil2" value="medio"> B. Médio prazo (2 a 5 anos).</label><br>
+                <label class="quiz-option"><input type="radio" name="perfil2" value="longo"> C. Longo prazo (mais de 5 anos).</label>
+            </div>
+            <div class="quiz-container">
+                <p>3. Como você reage a perdas temporárias no mercado?</p>
+                <label class="quiz-option"><input type="radio" name="perfil3" value="conservador"> A. Fico muito preocupado(a) e penso em resgatar o dinheiro.</label><br>
+                <label class="quiz-option"><input type="radio" name="perfil3" value="moderado"> B. Fico atento(a), mas mantenho a calma e o plano.</label><br>
+                <label class="quiz-option"><input type="radio" name="perfil3" value="agressivo"> C. Vejo como uma oportunidade para comprar mais e vejo como um ciclo normal do mercado.</label>
+            </div>
+            <button onclick="analisarPerfilInvestidor()" class="download-btn">Ver Sugestões de Investimento</button>
+            <div id="resultado-perfil" style="margin-top: 20px;"></div>
+
+            <div id="sugestoes-conservador" class="investment-section">
+                <h3>Sugestões para o Perfil Conservador</h3>
+                <ul>
+                    <li><strong>Tesouro Direto:</strong> Títulos públicos garantidos pelo governo federal. Baixo risco e alta liquidez.</li>
+                    <li><strong>CDB (Certificado de Depósito Bancário):</strong> Título de renda fixa emitido por bancos. Risco baixo, geralmente com a garantia do FGC (Fundo Garantidor de Créditos).</li>
+                    <li><strong>LCI e LCA:</strong> Letras de Crédito Imobiliário e do Agronegócio. Títulos de renda fixa com isenção de imposto de renda para pessoa física.</li>
+                </ul>
+            </div>
+
+            <div id="sugestoes-moderado" class="investment-section">
+                <h3>Sugestões para o Perfil Moderado</h3>
+                <ul>
+                    <li><strong>Fundos Multimercado:</strong> Investem em diferentes classes de ativos, como renda fixa, câmbio e ações. Potencial de retorno maior que a renda fixa.</li>
+                    <li><strong>FIIs (Fundos de Investimento Imobiliário):</strong> Possuem rendimentos mensais isentos de imposto de renda e alta liquidez.</li>
+                    <li><strong>Ações de "Blue Chips":</strong> Empresas sólidas e de grande capitalização, mais resistentes a crises.</li>
+                </ul>
+            </div>
+
+            <div id="sugestoes-agressivo" class="investment-section">
+                <h3>Sugestões para o Perfil Agressivo</h3>
+                <ul>
+                    <li><strong>Ações de Alta Volatilidade:</strong> Empresas de crescimento ou que estão em fase de expansão. Maior risco, maior potencial de retorno.</li>
+                    <li><strong>Fundos de Ações:</strong> Investem em uma carteira diversificada de ações.</li>
+                    <li><strong>Criptomoedas:</strong> Ativos digitais descentralizados. Altíssimo risco e volatilidade.</li>
+                </ul>
+            </div>
+            <div class="step-navigation">
+                <button onclick="openTab(null, 'midia')" class="download-btn">Ir para a próxima aba →</button>
+            </div>
+        </div>
+
+        <div id="midia" class="tab-content" role="tabpanel" aria-labelledby="midia-tab">
+            <h2>Dicas de Mídia</h2>
+            <p>Se aprofunde no mundo das finanças e investimentos com documentários e filmes que expandem seu conhecimento.</p>
+            <h3>Filmes e Documentários</h3>
+            <ul>
+                <li><strong>O Lobo de Wall Street (2013):</strong> Explora a história de Jordan Belfort e as práticas questionáveis do mercado financeiro. Embora seja uma dramatização, oferece uma visão de um lado do mercado de ações.</li>
+                <li><strong>Trabalho Interno (2010):</strong> Um documentário sobre a crise financeira de 2008. Examina as causas e os responsáveis pelo colapso, explicando conceitos complexos de uma forma acessível.</li>
+                <li><strong>A Grande Aposta (2015):</strong> Retrata a história de investidores que previram a crise financeira de 2008 e lucraram com ela. Ótimo para entender o mercado de hipotecas e derivativos.</li>
+            </ul>
+            <div class="step-navigation">
+                <button onclick="openTab(null, 'certificado')" class="download-btn">Ir para a próxima aba →</button>
+            </div>
+        </div>
+        <div id="certificado" class="tab-content" role="tabpanel" aria-labelledby="certificado-tab">
+            <h2>Certificado de Conclusão</h2>
+            <p>Parabéns! Você concluiu a jornada pela nossa plataforma de educação financeira. Agora, você pode gerar seu certificado para comprovar seu conhecimento.</p>
+            <p>Preencha com o nome desejado no certificado e clique em Gerar.</p>
+            <div style="margin-top: 20px;">
+                <label for="nome-certificado">Nome Completo:</label>
+                <input type="text" id="nome-certificado" placeholder="Digite seu nome" style="width:100%; margin-bottom: 10px;">
+            </div>
+            <button onclick="gerarCertificado()" class="download-btn" id="gerar-certificado-btn">Gerar Certificado em PDF</button>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docxtemplater/3.29.1/docxtemplater.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.5.0/jszip.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script>
+        function openTab(evt, tabName) {
+            let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+            tablinks = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+            document.getElementById(tabName).style.display = "block";
+            if (evt) {
+                evt.currentTarget.className += " active";
+            }
+        }
+        
+        // Funções de Acessibilidade
+        function aumentarFonte() {
+            let fontSize = parseFloat(window.getComputedStyle(document.body).fontSize);
+            if (fontSize < 24) {
+                document.body.style.fontSize = (fontSize + 1) + 'px';
+            }
+        }
+
+        function diminuirFonte() {
+            let fontSize = parseFloat(window.getComputedStyle(document.body).fontSize);
+            if (fontSize > 12) {
+                document.body.style.fontSize = (fontSize - 1) + 'px';
+            }
+        }
+        
+        function alternarContraste() {
+            document.body.classList.toggle('alto-contraste');
+        }
+
+        function alternarFonteDislexia() {
+            document.body.classList.toggle('fonte-dislexia');
+        }
+
+        // Funções do Quiz e Mapeamento
+        function verificarRespostasQuiz() {
+            const respostasCorretas = {
+                q1: 'b',
+                q2: 'b',
+                q3: 'c'
+            };
+            let corretas = 0;
+            let feedbackHTML = '';
+
+            for (let q in respostasCorretas) {
+                const respostaUsuario = document.querySelector(`input[name="${q}"]:checked`);
+                const respostaCorreta = respostasCorretas[q];
+                const perguntaNumero = q.replace('q', '');
+
+                if (respostaUsuario && respostaUsuario.value === respostaCorreta) {
+                    corretas++;
+                    feedbackHTML += `<p><strong>Pergunta ${perguntaNumero}:</strong> Resposta correta!</p>`;
+                } else {
+                    feedbackHTML += `<p><strong>Pergunta ${perguntaNumero}:</strong> Resposta incorreta. A resposta correta é a <strong>${respostaCorreta.toUpperCase()}</strong>.</p>`;
+                }
+            }
+
+            const resultadoQuiz = document.getElementById('resultado-quiz');
+            resultadoQuiz.innerHTML = `<h3>Resultado do Quiz</h3><p>Você acertou ${corretas} de 3 perguntas.</p>${feedbackHTML}`;
+            resultadoQuiz.className = corretas === 3 ? 'feedback-message feedback-success' : 'feedback-message feedback-error';
+        }
+
+        function analisarCicloFinanceiro() {
+            const respostas = {
+                ciclo1: document.querySelector('input[name="ciclo1"]:checked'),
+                ciclo2: document.querySelector('input[name="ciclo2"]:checked'),
+                ciclo3: document.querySelector('input[name="ciclo3"]:checked'),
+                ciclo4: document.querySelector('input[name="ciclo4"]:checked')
+            };
+
+            const resultadoMapeamento = document.getElementById('resultado-mapeamento');
+            let todasRespostas = true;
+            for (let key in respostas) {
+                if (!respostas[key]) {
+                    todasRespostas = false;
+                    break;
+                }
+            }
+
+            if (!todasRespostas) {
+                resultadoMapeamento.innerHTML = "<p class='feedback-error'>Por favor, responda a todas as perguntas para analisar seu ciclo financeiro.</p>";
+                return;
+            }
+
+            const valores = {
+                'A': 3,
+                'B': 2,
+                'C': 1
+            };
+            const pontuacaoTotal = Object.values(respostas).reduce((soma, r) => soma + valores[r.value], 0);
+
+            let mensagem = '';
+            if (pontuacaoTotal >= 10) {
+                mensagem = `
+                    <p><strong>Parabéns! Você está no estágio de Independência Financeira.</strong></p>
+                    <p>Suas respostas indicam que você tem um excelente controle sobre suas finanças. Sua reserva de emergência e seus investimentos regulares são prova de sua disciplina. Continue assim para manter e ampliar sua prosperidade financeira.</p>
+                `;
+            } else if (pontuacaoTotal >= 6) {
+                mensagem = `
+                    <p><strong>Você está no estágio de Equilíbrio Financeiro.</strong></p>
+                    <p>Você está no caminho certo! Suas finanças estão equilibradas, e você já começou a construir sua reserva e a investir. O foco agora é fortalecer esses pilares, buscando formas de otimizar gastos e aumentar a renda para acelerar seu crescimento financeiro.</p>
+                `;
+            } else {
+                mensagem = `
+                    <p><strong>Atenção! Você está no estágio de Reestruturação Financeira.</strong></p>
+                    <p>Suas respostas apontam para a necessidade de reorganizar suas finanças. O primeiro passo é criar um orçamento para entender onde seu dinheiro vai, quitar dívidas e começar a construir uma pequena reserva de emergência. A jornada pode ser desafiadora, mas cada pequeno passo faz a diferença.</p>
+                `;
+            }
+
+            resultadoMapeamento.innerHTML = `<div class="summary-box green" style="background-color: #d4edda; border-color: #155724;">${mensagem}</div>`;
+        }
+        
+        let currentStep = 1;
+        const totalSteps = 5;
+
+        function iniciarPlanejamento() {
+            const nomeInput = document.getElementById('nome-planejamento').value;
+            if (nomeInput.trim() === '') {
+                alert('Por favor, insira seu nome para iniciar o planejamento.');
+                return;
+            }
+            document.getElementById('iniciar-planejamento-btn').style.display = 'none';
+            document.getElementById('planejamento-guiado').style.display = 'block';
+            document.getElementById('step1').style.display = 'block';
+            document.getElementById('nome-planejamento').disabled = true; // Desabilita o campo de nome após o início
+            currentStep = 1;
+        }
+
+        function nextStep(step) {
+            document.getElementById(`step${currentStep}`).style.display = 'none';
+            document.getElementById(`step${step}`).style.display = 'block';
+            currentStep = step;
+        }
+
+        function prevStep(step) {
+            document.getElementById(`step${currentStep}`).style.display = 'none';
+            document.getElementById(`step${step}`).style.display = 'block';
+            currentStep = step;
+        }
+
+        // Função de download para Excel
+        function gerarPlanejamento(type) {
+            if (type !== 'excel') {
+                return;
+            }
+
+            const nome = document.getElementById('nome-planejamento').value;
+            const data = new Date().toLocaleDateString('pt-BR');
+            const objetivos = document.getElementById('objetivos-planejamento').value;
+            const meta = document.getElementById('meta-economia').value;
+            const reserva = document.getElementById('reserva-planejamento').value;
+            const dividas = document.getElementById('dividas-planejamento').value;
+            const longoPrazo = document.getElementById('longo-prazo-planejamento').value;
+
+            const workbook = XLSX.utils.book_new();
+            const dataSheet = [
+                ["Planejamento Financeiro Pessoal"],
+                ["Nome:", nome],
+                ["Data:", data],
+                [],
+                ["Objetivos Financeiros", "Meta de Economia Mensal", "Reserva de Emergência", "Dívidas", "Planos de Longo Prazo"],
+                [objetivos, `R$ ${meta}`, reserva, dividas, longoPrazo]
+            ];
+            const worksheet = XLSX.utils.aoa_to_sheet(dataSheet);
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Planejamento");
+            XLSX.writeFile(workbook, `planejamento-financeiro-${nome.replace(/\s+/g, '_')}.xlsx`);
+        }
+
+        function addBudgetItem(category) {
+            const container = document.getElementById(category + '-items');
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'budget-row';
+            itemDiv.innerHTML = `
+                <label>Nome:</label><input type="text" class="nome-item" placeholder="Ex: Salário, Aluguel">
+                <label>Valor:</label><input type="number" class="valor-item" oninput="updateBudgetSummary()">
+                <button onclick="this.parentNode.remove(); updateBudgetSummary();" class="download-btn-small" style="margin-left: 10px;">Remover</button>
+            `;
+            container.appendChild(itemDiv);
+        }
+
+        function updateBudgetSummary() {
+            let totalRenda = 0;
+            let totalFixas = 0;
+            let totalVariaveis = 0;
+            let totalInvestimentos = 0;
+
+            document.querySelectorAll('#renda-items .valor-item').forEach(input => totalRenda += parseFloat(input.value) || 0);
+            document.querySelectorAll('#despesas-fixas-items .valor-item').forEach(input => totalFixas += parseFloat(input.value) || 0);
+            document.querySelectorAll('#despesas-variaveis-items .valor-item').forEach(input => totalVariaveis += parseFloat(input.value) || 0);
+            document.querySelectorAll('#investimentos-items .valor-item').forEach(input => totalInvestimentos += parseFloat(input.value) || 0);
+
+            const totalDespesas = totalFixas + totalVariaveis;
+            const saldoFinal = totalRenda - totalDespesas - totalInvestimentos;
+
+            document.getElementById('total-renda').textContent = `R$ ${totalRenda.toFixed(2)}`;
+            document.getElementById('total-fixas').textContent = `R$ ${totalFixas.toFixed(2)}`;
+            document.getElementById('total-variaveis').textContent = `R$ ${totalVariaveis.toFixed(2)}`;
+            document.getElementById('total-investimentos').textContent = `R$ ${totalInvestimentos.toFixed(2)}`;
+            document.getElementById('saldo-final').textContent = `R$ ${saldoFinal.toFixed(2)}`;
+
+            document.getElementById('percent-renda').textContent = "100%";
+            if (totalRenda > 0) {
+                document.getElementById('percent-fixas').textContent = `${((totalFixas / totalRenda) * 100).toFixed(2)}%`;
+                document.getElementById('percent-variaveis').textContent = `${((totalVariaveis / totalRenda) * 100).toFixed(2)}%`;
+                document.getElementById('percent-investimentos').textContent = `${((totalInvestimentos / totalRenda) * 100).toFixed(2)}%`;
+            } else {
+                document.getElementById('percent-fixas').textContent = "0%";
+                document.getElementById('percent-variaveis').textContent = "0%";
+                document.getElementById('percent-investimentos').textContent = "0%";
+            }
+
+            // Lógica de feedback de controle financeiro geral
+            const feedbackBox = document.getElementById('budget-feedback');
+            feedbackBox.style.display = 'block';
+            feedbackBox.className = 'summary-box';
+
+            if (saldoFinal >= 0) {
+                feedbackBox.classList.add('green');
+                feedbackBox.innerHTML = `
+                    <h4>Ótimo Controle Financeiro!</h4>
+                    <p>Seu orçamento mostra um saldo positivo. Isso é um excelente sinal de que você tem um bom controle financeiro. Continue assim, buscando sempre otimizar seus gastos e aumentar seus investimentos.</p>
+                `;
+            } else {
+                feedbackBox.classList.add('red');
+                feedbackBox.innerHTML = `
+                    <h4>Atenção ao seu Orçamento</h4>
+                    <p>Seu orçamento apresenta um saldo negativo, indicando que suas despesas e investimentos superaram a sua renda. É um momento de cautela. Revise seus gastos, identifique onde é possível economizar e, se necessário, crie um plano para renegociar suas dívidas e reequilibrar suas finanças.</p>
+                `;
+            }
+        }
+        
+        // Função para análise de perfil de investidor
+        function analisarPerfilInvestidor() {
+            const perfil1 = document.querySelector('input[name="perfil1"]:checked');
+            const perfil2 = document.querySelector('input[name="perfil2"]:checked');
+            const perfil3 = document.querySelector('input[name="perfil3"]:checked');
+
+            if (!perfil1 || !perfil2 || !perfil3) {
+                document.getElementById('resultado-perfil').innerHTML = "<p class='feedback-error'>Por favor, responda a todas as perguntas para analisar seu perfil.</p>";
+                return;
+            }
+
+            const respostas = [perfil1.value, perfil2.value, perfil3.value];
+            let conservador = 0, moderado = 0, agressivo = 0;
+
+            respostas.forEach(resposta => {
+                if (resposta === 'conservador' || resposta === 'curto') conservador++;
+                else if (resposta === 'moderado' || resposta === 'medio') moderado++;
+                else if (resposta === 'agressivo' || resposta === 'longo') agressivo++;
+            });
+
+            let perfilFinal = 'Conservador';
+            if (moderado >= 2) perfilFinal = 'Moderado';
+            if (agressivo >= 2) perfilFinal = 'Agressivo';
+
+            document.getElementById('resultado-perfil').innerHTML = `
+                <p class='feedback-success'><strong>Seu perfil é: ${perfilFinal}.</strong></p>
+                <p>Com base em suas respostas, você demonstra características de um investidor <strong>${perfilFinal}</strong>. As sugestões abaixo são alinhadas com sua tolerância a risco e objetivos.</p>
+            `;
+            
+            // Oculta todas as seções e exibe apenas a correspondente
+            document.querySelectorAll('.investment-section').forEach(section => section.style.display = 'none');
+            if (perfilFinal === 'Conservador') {
+                document.getElementById('sugestoes-conservador').style.display = 'block';
+            } else if (perfilFinal === 'Moderado') {
+                document.getElementById('sugestoes-moderado').style.display = 'block';
+            } else {
+                document.getElementById('sugestoes-agressivo').style.display = 'block';
+            }
+        }
+        
+        function downloadExcel(type) {
+            const nome = document.getElementById('nome-orcamento').value || 'Orçamento';
+            const data = document.getElementById('data-orcamento').value || new Date().toLocaleDateString('pt-BR');
+
+            const dados = [
+                ['Orçamento Pessoal', ''],
+                ['Nome:', nome],
+                ['Data:', data],
+                [],
+                ['Renda (Ganhos)'],
+                ['Item', 'Valor']
+            ];
+            
+            document.querySelectorAll('#renda-items .budget-row').forEach(row => {
+                const item = row.querySelector('.nome-item').value;
+                const valor = parseFloat(row.querySelector('.valor-item').value) || 0;
+                dados.push([item, valor]);
+            });
+
+            dados.push([], ['Despesas Fixas']);
+            dados.push(['Item', 'Valor']);
+            document.querySelectorAll('#despesas-fixas-items .budget-row').forEach(row => {
+                const item = row.querySelector('.nome-item').value;
+                const valor = parseFloat(row.querySelector('.valor-item').value) || 0;
+                dados.push([item, valor]);
+            });
+
+            dados.push([], ['Despesas Variáveis']);
+            dados.push(['Item', 'Valor']);
+            document.querySelectorAll('#despesas-variaveis-items .budget-row').forEach(row => {
+                const item = row.querySelector('.nome-item').value;
+                const valor = parseFloat(row.querySelector('.valor-item').value) || 0;
+                dados.push([item, valor]);
+            });
+
+            dados.push([], ['Investimentos / Poupança']);
+            dados.push(['Item', 'Valor']);
+            document.querySelectorAll('#investimentos-items .budget-row').forEach(row => {
+                const item = row.querySelector('.nome-item').value;
+                const valor = parseFloat(row.querySelector('.valor-item').value) || 0;
+                dados.push([item, valor]);
+            });
+
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(dados);
+            XLSX.utils.book_append_sheet(wb, ws, "Orçamento");
+            XLSX.writeFile(wb, `orcamento-${nome.replace(/\s+/g, '_')}.xlsx`);
+        }
+
+        function gerarCertificado() {
+            const nome = document.getElementById('nome-certificado').value;
+            if (!nome) {
+                alert('Por favor, insira um nome para gerar o certificado.');
+                return;
+            }
+
+            const data = new Date().toLocaleDateString('pt-BR');
+            const certificateContent = `
+                <div style="font-family: Arial, sans-serif; padding: 40px; border: 5px solid #2e7d32; text-align: center; max-width: 800px; margin: auto;">
+                    <h1 style="color: #2e7d32; font-size: 2.5rem;">CERTIFICADO DE PARTICIPAÇÃO</h1>
+                    <p style="font-size: 1.2rem; margin-top: 20px;">Certificamos que</p>
+                    <h2 style="font-size: 2rem; color: #1d2123; margin-top: 10px; text-transform: uppercase;">${nome}</h2>
+                    <p style="font-size: 1.2rem; margin-top: 10px;">concluiu o curso "Plataforma Interativa de Educação Financeira" com sucesso.</p>
+                    <p style="font-size: 1.1rem; line-height: 1.6; color: var(--text); margin-top: 20px;">A certificação atesta a aquisição de habilidades e conhecimentos essenciais para gerenciar suas finanças de forma estratégica, entendendo que o dinheiro, quando bem administrado, pode trabalhar para você.</p>
+                    <p style="font-size: 1.1rem; line-height: 1.6; color: var(--text);"><strong>Conteúdos Aprendidos:</strong> Conceitos base, educação financeira, planejamento, orçamento e introdução a investimentos.</p>
+                    <p style="font-size: 1.1rem; line-height: 1.6; color: var(--text);">Carga horária estimada: 8 horas.</p>
+                    <p style="font-size: 1.1rem; line-height: 1.6; color: var(--text); margin-top: 30px;">Emitido em: ${data}</p>
+                    <div class="assinatura" style="margin-top: 50px; text-align: center;">
+                        <hr style="width: 250px; margin: 0 auto; border: 1px solid var(--c-muted);" />
+                        <p style="margin: 5px 0 0; font-style: italic; color: var(--text);">Bruno Reallyme</p>
+                        <p style="margin: 0; font-size: 0.9rem; color: var(--muted);">Criador da Plataforma</p>
+                    </div>
+                </div>
+            `;
+            const element = document.createElement('div');
+            element.innerHTML = certificateContent;
+            html2pdf(element, {
+                margin: 10,
+                filename: `certificado-financeiro-${nome.replace(/\s+/g, '_')}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            });
+        }
+    </script>
+</body>
+</html>
